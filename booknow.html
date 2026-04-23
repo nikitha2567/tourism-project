@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Book Tour</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background: linear-gradient(120deg,#89f7fe,#66a6ff);
+font-family: Arial;
+}
+
+.navbar{
+background:#000;
+}
+
+.navbar a{
+color:white !important;
+}
+
+.form-card{
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.title{
+font-weight:bold;
+color:#333;
+}
+
+.btn-book{
+background:#ff5722;
+color:white;
+font-weight:bold;
+}
+
+footer{
+background:black;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+
+<a class="navbar-brand" href="#">Tourist Guide</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="destination.html">Destinations</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="offer.html">Offers</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="book.html">Book</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="contact.html">Contact</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+
+
+<!-- BOOKING FORM -->
+
+<div class="container mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-md-7">
+
+<div class="card p-4 form-card">
+
+<h3 class="text-center title mb-4">
+Tour Booking Form
+</h3>
+
+<form class="needs-validation" action="confirm.php" method="POST" novalidate>
+
+
+<div class="mb-3">
+<label class="form-label">Full Name</label>
+<input type="text" class="form-control" name="name" required>
+<div class="invalid-feedback">
+Please enter your name
+</div>
+</div>
+
+
+<div class="mb-3">
+<label class="form-label">Email</label>
+<input type="email" class="form-control" name="email" required>
+<div class="invalid-feedback">
+Enter valid email
+</div>
+</div>
+
+
+<div class="mb-3">
+<label class="form-label">Phone Number</label>
+<input type="tel" class="form-control" name="phone" pattern="[0-9]{10}" required>
+<div class="invalid-feedback">
+Enter valid 10 digit phone number
+</div>
+</div>
+
+
+<div class="mb-3">
+<label class="form-label">Select Destination</label>
+
+<select class="form-select" name="destination" required>
+
+<option value="">Choose destination</option>
+
+<option>Paris</option>
+<option>Dubai</option>
+<option>Bali</option>
+<option>Singapore</option>
+<option>Thailand</option>
+<option>Maldives</option>
+<option>Switzerland</option>
+<option>London</option>
+<option>New York</option>
+<option>Tokyo</option>
+
+</select>
+
+<div class="invalid-feedback">
+Please select destination
+</div>
+
+</div>
+
+
+<div class="mb-3">
+<label class="form-label">Number of Travelers</label>
+<input type="number" class="form-control" name="travelers" required>
+<div class="invalid-feedback">
+Enter number of travelers
+</div>
+</div>
+
+
+<div class="mb-3">
+<label class="form-label">Travel Date</label>
+<input type="date" class="form-control" name="date" required>
+<div class="invalid-feedback">
+Select travel date
+</div>
+</div>
+
+
+<div class="mb-3">
+<label class="form-label">Package Type</label>
+
+<select class="form-select" name="package" required>
+
+<option value="">Select package</option>
+
+<option>Couple Package</option>
+<option>Family Package</option>
+<option>Friends Group Package</option>
+
+</select>
+
+<div class="invalid-feedback">
+Select package type
+</div>
+
+</div>
+
+
+<div class="text-center mt-4">
+
+<a href="conform.php" class="btn btn-secondary">conforming</a>
+
+
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+
+<footer>
+
+Tourist Guide © 2026
+
+</footer>
+
+
+<script>
+
+(() => {
+'use strict'
+const forms = document.querySelectorAll('.needs-validation')
+
+Array.from(forms).forEach(form => {
+form.addEventListener('submit', event => {
+if (!form.checkValidity()) {
+event.preventDefault()
+event.stopPropagation()
+}
+
+form.classList.add('was-validated')
+}, false)
+})
+})()
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
